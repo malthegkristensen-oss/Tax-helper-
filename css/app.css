@@ -1,7 +1,7 @@
 @font-face{font-family:Nunito;font-weight:200 1000;src:url(../fonts/nunito.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Anton;src:url(../fonts/anton.woff2) format("woff2");font-display:swap}
-/* Én mørk palet hele vejen: næsten sort, varm hvid og kraftig orange */
-:root{color-scheme:dark;--bg:#181b1d;--ink:#f6f1eb;--soft:#bdb7b0;--hot:#ff6426;--line:#ff642659;--card:#22272a;--dark:#181b1d;--big:Anton,Impact,"Arial Narrow",sans-serif}
+/* Én lys palet hele vejen: off-white, næsten sort og dæmpet orange. --dark er teksten oven på orange */
+:root{color-scheme:light;--bg:#f6f2ea;--ink:#23211f;--soft:#635d55;--hot:#b04f33;--line:#b04f3355;--card:#fffdf8;--dark:#f6f2ea;--big:Anton,Impact,"Arial Narrow",sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,ui-rounded,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(24px,4vw,52px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
@@ -84,7 +84,7 @@ input,select{border-color:var(--soft);border-radius:4px}#menu{border-radius:50%}
 .land{background:none;border:0;border-top:1.5px solid var(--hot);border-radius:0;margin:0}.land:last-child{border-bottom:1.5px solid var(--hot)}#incomes,#expenses,#drafts{margin-top:22px}.land summary{padding:14px 0;min-height:76px}.land summary strong{font-size:25px}.land summary>b{font-size:25px;color:var(--hot)}.land .rows{padding:0 0 10px}.land summary .flag{font-size:36px;transition:transform .2s}.land summary:hover .flag,.land[open] .flag{transform:rotate(-8deg) scale(1.1)}
 .mon i{border-radius:0;transform:skewX(-10deg)}.mon div{color:var(--ink)}
 .cat i{border-radius:0}.f b{font-size:28px;color:var(--hot)}
-.res{background:#ff6426;--bg:#ff6426;--card:#ff6426;--ink:#181b1d;--soft:#181b1d;--hot:#181b1d;--line:#181b1d66;color:var(--ink)}
+.res{background:#b04f33;--bg:#b04f33;--card:#b04f33;--ink:#fffaf1;--soft:#fffaf1;--hot:#fffaf1;--line:#fffaf166;color:var(--ink)}
 #review{border-top:1.5px solid var(--hot)}dialog{border:1.5px solid var(--hot);border-radius:0}#toast{background:var(--ink);color:var(--dark);border-radius:4px}
 .tick{overflow:hidden;border-block:1.5px solid var(--hot);color:var(--hot);margin:0 calc(-1 * max(5vw,16px)) ;font-weight:700;text-transform:uppercase;font-size:14px}.hero .tick{margin-top:40px}
 .tick div{display:flex;width:max-content;animation:roll 40s linear infinite}.tick span{white-space:nowrap;padding:12px 0}.tick span::after{content:"✦";margin:0 22px}@keyframes roll{to{transform:translateX(-50%)}}
