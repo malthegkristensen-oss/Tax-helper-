@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="da"><head><meta charset="utf-8"><title>Min modelskat</title>
+<meta name="claude:search" content="Dansk skatteberegner til freelancemodeller. Den regner fremmed valuta om til kroner. Man lægger billeder eller PDF-filer af lønsedler og udgifter ind, retter det aflæste og ser, hvor meget der skal lægges til side, hvad der mangler eller kommer tilbage, regner forventet årsløn om til forskudsopgørelsen, og hvilke felter tallene hører til hos Skattestyrelsen. En menu i siden skifter mellem overblik med næste skridt, løn, udgifter, betaling og felter. Man kan søge, tage en sikkerhedskopi og hente tallene til regneark. Mørkeblåt, hvidt og sort udseende med Times New Roman og store tal. Også kaldet skatteapp, B-skat-beregner eller fradragsoversigt.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1f5c">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-192.png"><link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head><body>
+<div class="app" id="app"><button id="shade" aria-label="Luk menuen"></button><nav class="side" id="side" aria-label="Sider"><strong>Min modelskat</strong><a href="#overblik" data-go="overblik">Overblik</a><a href="#loen" data-go="loen">Løn</a><a href="#udgifter" data-go="udgifter">Udgifter</a><a href="#betal" data-go="betal">Betal eller få tilbage</a><a href="#forventet" data-go="forventet">Forventet løn</a><a href="#felter" data-go="felter">Tal til Skat</a><a href="#fradrag" data-go="fradrag">Regler om fradrag</a><a href="#oplysninger" data-go="oplysninger">Dine oplysninger</a><a href="#app" data-go="app">App og sikkerhedskopi</a></nav><div>
+<div class="bar"><button class="main" id="menu" aria-controls="side" aria-expanded="false">Menu</button><h1 id="vt">Overblik</h1><label class="row"><span class="yl">Skatteår</span> <select id="year"><option>2026</option><option>2027</option></select></label></div><main>
+<section class="band hero" data-v="overblik"><div class="in">
+<div class="top" style="margin-top:0"><div><p>Læg til side til skat</p><div class="big" id="big">0 kr.</div><p id="bigsub">Læg din første lønseddel ind, så regner appen det ud.</p></div>
+<div class="drop" id="drop"><strong>Læg en lønseddel ind</strong><p>Billede eller PDF. Det kan også være en kvittering eller en hel oversigt.</p>
+<div class="row"><label class="pick" id="pick">Vælg filer<input type="file" id="file" accept="image/*,application/pdf" multiple aria-label="Vælg billeder eller PDF-filer"></label><label class="pick" id="snap">Tag et billede<input type="file" id="cam" accept="image/*" capture="environment" aria-label="Tag et billede"></label><button class="lnk" id="manual">Skriv selv</button></div>
+<div id="paste" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Indsæt et billede eller teksten fra din lønseddel" data-ph="Eller hold fingeren her, og indsæt et billede eller tekst"></div><button class="main" id="readtext" hidden>Læs teksten</button>
+<div id="box" hidden><div id="pics"></div><p id="stat" role="status"></p><button id="again" hidden>Prøv igen</button></div></div></div>
+<div id="next" hidden></div><div class="split" id="split" aria-hidden="true"></div><div class="keys" id="keys"></div><div id="tiles"></div>
+</div></section>
+
+<section class="band" id="review" hidden><div class="in"><h2>Tjek det, jeg har læst</h2><p>Billeder kan læses forkert. Sammenlign beløbene med originalen, før du gemmer.</p><div id="drafts"></div><div class="row" style="margin-top:18px"><button class="main" id="saveall">Gem alle</button><button class="lnk" id="dropall">Kassér</button><span id="rstat" role="status"></span></div></div></section>
+
+<section class="band" data-v="loen"><div class="in"><div class="row bt"><h2 id="tg"></h2><button data-add="income">Tilføj løn</button></div><p class="soft">Før skat i alt. Har du et billede, så læg det ind under <a href="#overblik" data-go="overblik">Overblik</a>.</p><div id="months"></div><label class="find" id="fl">Søg i løn<input id="q_income" type="search" autocomplete="off"></label><div id="incomes"></div></div></section>
+<section class="band" data-v="udgifter"><div class="in"><div class="row bt"><h2 id="td"></h2><button data-add="expense">Tilføj udgift</button></div><p class="soft" id="tds"></p><label class="find" id="fu">Søg i udgifter<input id="q_expense" type="search" autocomplete="off"></label><div id="expenses"></div><div id="cats" style="margin:32px 0 0"></div></div></section>
+
+<section class="band res" data-v="betal"><div class="in cols"><div><h2 id="rt">Tilbage eller mangler</h2><div class="big" id="rbig">0 kr.</div><p id="rsub"></p>
+<div style="margin-top:26px" class="row bt"><h3>Betalt til Skattestyrelsen</h3><button data-add="payment">Tilføj betaling</button></div><div id="payments"></div></div>
+<div><h3>Sådan er skatten regnet</h3><div id="calc" style="margin-top:8px"></div></div></div></section>
+
+<section class="band pinkb" data-v="forventet"><div class="in"><h2>Hvad regner du med at tjene i <span id="ey"></span>?</h2><p>Bruges til din forskudsopgørelse. Skift skatteår øverst for at regne på et andet år.</p><div class="cols fc"><div class="set">
+<label>Forventet løn for hele året<small>I kroner, før skat, også fra udlandet</small><input id="e_g" inputmode="decimal" placeholder="Skriv beløbet"></label>
+<label>Forventede udgifter til job<small>Kun dem, du kan trække fra, for eksempel fly og tog</small><input id="e_d" inputmode="decimal" placeholder="0"></label></div><div id="fc"></div></div><div id="ffields"></div></div></section>
+
+<section class="band" data-v="felter"><div class="in"><h2>Her skriver du tallene</h2><p>Log ind på <a href="https://skat.dk/tastselv">skat.dk/tastselv</a> med MitID, og kopiér tallene herfra. Mangler et felt, så se under »Andre felter«. Tallene til forskudsopgørelsen står under <a href="#forventet" data-go="forventet">Forventet løn</a>.</p><div id="fields"></div></div></section>
+
+<section class="band pinkb" data-v="oplysninger"><div class="in"><h2>Dine oplysninger</h2><div class="set">
+<label>Hvordan arbejder du?<select id="s_mode"><option value="hon">Honorar uden egen virksomhed</option><option value="biz">Egen virksomhed med CVR</option></select></label>
+<label>Læg så meget til side i procent<small>Af løn minus fradrag. Gælder, mens der kommer mere løn i året.</small><input id="s_pct" inputmode="decimal" value="40"></label>
+<label>Kommuneskat i procent<small>Står på din forskudsopgørelse. 25 er cirka gennemsnittet, København er 23,39 i 2026.</small><input id="s_kom" inputmode="decimal" value="25"></label>
+<label>Kirkeskat i procent<small>Skriv 0, hvis du ikke er medlem.</small><input id="s_kirke" inputmode="decimal" value="0,7"></label>
+<label>Er hele årets løn lagt ind?<select id="s_done"><option value="no">Nej, der kommer mere</option><option value="yes">Ja, alt er med</option></select></label>
+</div></div></section>
+
+<section class="band" data-v="fradrag"><div class="in"><h2>Det skal du vide om fradrag</h2><div class="rules">
+<div><h3>Fly, tog og hotel</h3><p>Kan trækkes fra, når rejsen er til et job. Du skal bruge de faktiske udgifter og gemme kvitteringerne, ikke standardsatser. <a href="https://skat.dk/data.aspx?oid=2234852">Skattestyrelsen</a></p></div>
+<div><h3>Klipning, makeup og tøj</h3><p>Tæller normalt som private udgifter. Højesteret sagde nej til en sangerindes frisør og makeup. Appen sætter dem derfor til 0 %. <a href="https://info.skat.dk/data.aspx?oid=2083470">Juridisk vejledning</a></p></div>
+<div><h3>Kaffe og mad</h3><p>Er som udgangspunkt privat og står til 0 %. Måltider på en jobrejse med overnatning har deres egen kategori. <a href="https://skat.dk/borger/skat-af-indtaegter-fra-sociale-medier-og-online-platforme/udgifter-du-kan-traekke-fra-som-content-creator">Skattestyrelsen</a></p></div>
+<div><h3>Skat betalt i udlandet</h3><p>Bor du i Danmark, skal udenlandsk løn med her. Er der trukket skat i jobbets land, kan den ofte trækkes fra den danske skat, men højst op til den danske skat af samme indkomst.</p></div>
+<div><h3>Et fradrag er ikke hele beløbet tilbage</h3><p>En udgift gør den indkomst, du betaler skat af, mindre. Som honorarmodtager sparer du cirka 34-38 øre i skat for hver krone, du kan trække fra.</p></div>
+<div><h3>Et overslag</h3><p>Appen kender ikke renter, a-kasse, pension, SU, anden løn eller moms. Årsopgørelsen fra Skattestyrelsen gælder altid. Er du i tvivl, så ring til dem på 72 22 18 18.</p></div>
+</div><p class="soft" style="margin-top:28px">Satser for 2026 og 2027 er slået op den 23. december 2026. Grænserne for 2027 kan stadig blive ændret. Valutakurser for 2026 er gennemsnit for måneden. Tryk »Find kursen på dagen«, når du vil have den præcise. <span id="priv">Dine tal gemmes privat på din konto. Billederne sendes til Claude for at blive læst og gemmes ikke i appen.</span></p></div></section>
+<section class="band" data-v="app"><div class="in"><h2>App og sikkerhedskopi</h2>
+<div class="blk"><h3>Installér appen</h3><p id="insttext">Få appen med eget ikon og vindue.</p><button class="main" id="install" hidden>Installér</button></div>
+<div class="blk" id="keyblk" hidden><h3>Læs billeder med Claude</h3><p>Appen kan læse lønsedler, når du indsætter din egen API-nøgle fra <a href="https://platform.claude.com/">platform.claude.com</a>. Hver læsning koster lidt på din konto dér. Nøglen gemmes kun på denne enhed og kommer ikke med i sikkerhedskopien. Brug ikke en nøgle på en enhed, du deler med andre.</p><label class="k">API-nøgle<input id="k_api" type="password" autocomplete="off" placeholder="sk-ant-…"></label><div class="row"><button id="ksave">Gem nøglen</button><button class="lnk" id="kdel">Fjern nøglen</button><span id="kstat" role="status"></span></div></div>
+<div class="blk"><h3>Sikkerhedskopi</h3><p id="bktext"></p><div class="row"><button id="bk">Hent sikkerhedskopi</button><label class="pick">Gendan fra fil<input type="file" id="rs" accept=".json,application/json" aria-label="Gendan fra fil"></label></div></div>
+<div class="blk"><h3>Regneark</h3><p>Alle løn, udgifter og betalinger for det valgte skatteår. Åbner i Excel, Numbers og Google Sheets.</p><button id="csv">Hent regneark</button></div>
+<div class="blk"><h3>Start forfra</h3><p>Sletter alle tal i appen. Tag en sikkerhedskopi først, hvis du vil kunne fortryde.</p><button id="wipe">Slet alle tal</button></div>
+</div></section></main></div></div>
+<nav id="tabs" aria-label="Genveje"><a href="#overblik" data-go="overblik">Overblik</a><a href="#loen" data-go="loen">Løn</a><button id="tadd" data-add="income">Tilføj</button><a href="#udgifter" data-go="udgifter">Udgifter</a><button id="more" aria-controls="side">Mere</button></nav>
+<dialog id="cf" aria-labelledby="cft"><h2 id="cft">Slet alle tal?</h2><p>Løn, udgifter, betalinger og dine oplysninger bliver slettet. Det kan ikke fortrydes.</p><div class="row" style="margin-top:18px"><button class="main" id="cfy">Slet alt</button><button class="lnk" id="cfn">Annullér</button></div></dialog>
+
+<dialog id="dlg" aria-labelledby="dt"><form id="form"><h2 id="dt">Tilføj</h2><div class="g">
+<label class="w">Hvad er det?<select id="i_kind"><option value="income">Løn</option><option value="expense">Udgift</option><option value="payment">Betalt til Skattestyrelsen</option></select></label>
+<label class="w">Beskrivelse<input id="i_text" maxlength="120"></label>
+<label>Dato<small data-k="income">Afgør, hvilket skatteår lønnen tæller i</small><input id="i_date" type="date" required></label>
+<label data-k="income">Pengene modtaget<small>Kun hvis det var en anden dato</small><input id="i_paid" type="date"></label>
+<label data-k="expense">Kategori<select id="i_cat"></select></label>
+<label data-k="expense income">Valuta<select id="i_cur"></select></label>
+<label><span id="la">Beløb</span><input id="i_amount" inputmode="decimal" required></label>
+<label id="lr" data-k="expense income">Kurs<small>Kroner for 1 af valutaen. Udfyldes automatisk.</small><input id="i_rate" inputmode="decimal"></label>
+<div class="w" id="fxr" hidden><p id="fxs" role="status"></p><button type="button" id="fxb" class="lnk" style="padding-left:0">Find kursen på dagen</button></div>
+<label data-k="expense income">Land for jobbet<input id="i_country" value="Danmark" list="lands"><datalist id="lands"></datalist></label>
+<label data-k="income">Skat trukket i udlandet<small>I samme valuta som lønnen</small><input id="i_tax" inputmode="decimal"></label>
+<label data-k="income">Dansk skat allerede trukket<small>I kroner, normalt 0</small><input id="i_dk" inputmode="decimal"></label>
+<label data-k="expense">Hvor meget er til arbejde?<small>Procent, der kan trækkes fra</small><input id="i_pct" inputmode="decimal"></label>
+<p class="w soft" id="catnote"></p></div><p id="ferr" role="alert" style="color:var(--hot)"></p><div class="row"><button class="main">Gem</button><button type="button" class="lnk" id="cancel">Annullér</button></div></form></dialog>
+<div id="toast" role="status" hidden><span id="tt"></span><button class="lnk" id="undo">Fortryd</button></div>
+
+<script src="js/tax.js"></script><script src="js/platform.js"></script><script src="js/app.js"></script>
+</body></html>
