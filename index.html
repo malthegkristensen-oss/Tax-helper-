@@ -1,20 +1,20 @@
 <!DOCTYPE html>
 <html lang="da"><head><meta charset="utf-8"><title>Min modelskat</title>
-<meta name="claude:search" content="Dansk skatteberegner til freelancemodeller. Den regner fremmed valuta om til kroner. Man lægger billeder eller PDF-filer af lønsedler og udgifter ind, retter det aflæste og ser, hvor meget der skal lægges til side, hvad der mangler eller kommer tilbage, regner forventet årsløn om til forskudsopgørelsen, og hvilke felter tallene hører til hos Skattestyrelsen. En menu i siden skifter mellem overblik med næste skridt, løn, udgifter, betaling og felter. Man kan søge, tage en sikkerhedskopi og hente tallene til regneark. Mørkeblåt, hvidt og sort udseende med blød, rund skrift og store tal. Også kaldet skatteapp, B-skat-beregner eller fradragsoversigt.">
+<meta name="claude:search" content="Dansk skatteberegner til freelancemodeller. Den regner fremmed valuta om til kroner. Man lægger billeder eller PDF-filer af lønsedler og udgifter ind, retter det aflæste og ser, hvor meget der skal lægges til side, hvad der mangler eller kommer tilbage, regner forventet årsløn om til forskudsopgørelsen, og hvilke felter tallene hører til hos Skattestyrelsen. En menu i siden skifter mellem overblik med næste skridt, løn, udgifter, betaling og felter. Man kan søge, tage en sikkerhedskopi og hente tallene til regneark. Næsten sort udseende med kraftig orange, store smalle bogstaver, landeflag og et rullende tekstbånd. Også kaldet skatteapp, B-skat-beregner eller fradragsoversigt.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0a1f5c">
+<meta name="theme-color" content="#181b1d">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-192.png"><link rel="icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="css/app.css">
 </head><body>
 <div class="app" id="app"><button id="shade" aria-label="Luk menuen"></button><nav class="side" id="side" aria-label="Sider"><strong>Min modelskat</strong><a href="#overblik" data-go="overblik">Overblik</a><a href="#loen" data-go="loen">Løn</a><a href="#udgifter" data-go="udgifter">Udgifter</a><a href="#betal" data-go="betal">Betal eller få tilbage</a><a href="#forventet" data-go="forventet">Forventet løn</a><a href="#felter" data-go="felter">Tal til Skat</a><a href="#fradrag" data-go="fradrag">Regler om fradrag</a><a href="#oplysninger" data-go="oplysninger">Dine oplysninger</a><a href="#app" data-go="app">App og sikkerhedskopi</a></nav><div>
 <div class="bar"><button class="main" id="menu" aria-controls="side" aria-expanded="false">Menu</button><h1 id="vt">Overblik</h1><label class="row"><span class="yl">Skatteår</span> <select id="year"><option>2026</option><option>2027</option></select></label></div><main>
 <section class="band hero" data-v="overblik"><div class="in">
-<div class="top" style="margin-top:0"><div><p>Læg til side til skat</p><div class="big" id="big">0 kr.</div><p id="bigsub">Læg din første lønseddel ind, så regner appen det ud.</p></div>
+<div class="top" style="margin-top:0"><div class="fit"><p class="lead">Læg til side til skat</p><div class="big" id="big">0 kr.</div><p id="bigsub">Læg din første lønseddel ind, så regner appen det ud.</p></div>
 <div class="drop" id="drop"><strong>Læg en lønseddel ind</strong><p>Vælg alle billeder og PDF-filer på én gang. Det kan også være kvitteringer eller en hel oversigt.</p>
 <div class="row"><label class="pick" id="pick">Vælg filer<input type="file" id="file" accept="image/*,application/pdf" multiple aria-label="Vælg billeder eller PDF-filer"></label><label class="pick" id="snap">Tag et billede<input type="file" id="cam" accept="image/*" capture="environment" aria-label="Tag et billede"></label><button class="lnk" id="manual">Skriv selv</button></div>
 <div id="paste" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Indsæt et billede eller teksten fra din lønseddel" data-ph="Eller hold fingeren her, og indsæt et billede eller tekst"></div><button class="main" id="readtext" hidden>Læs teksten</button>
 <div id="box" hidden><div id="pics"></div><p id="stat" role="status"></p><button id="again" hidden>Prøv igen</button></div></div></div>
-<div id="next" hidden></div><div class="split" id="split" aria-hidden="true"></div><div class="keys" id="keys"></div><div id="tiles"></div>
+<div class="tick" id="tick" aria-hidden="true" hidden><div></div></div><div id="next" hidden></div><div class="split" id="split" aria-hidden="true"></div><div class="keys" id="keys"></div><div id="tiles"></div>
 </div></section>
 
 <section class="band" id="review" hidden><div class="in"><h2>Tjek det, jeg har læst</h2><p>Billeder kan læses forkert. Sammenlign beløbene med originalen, før du gemmer.</p><div id="drafts"></div><div class="row" style="margin-top:18px"><button class="main" id="saveall">Gem alle</button><button class="lnk" id="dropall">Kassér</button><span id="rstat" role="status"></span></div></div></section>
@@ -22,7 +22,7 @@
 <section class="band" data-v="loen"><div class="in"><div class="row bt"><h2 id="tg"></h2><button data-add="income">Tilføj løn</button></div><p class="soft">Før skat i alt. Har du et billede, så læg det ind under <a href="#overblik" data-go="overblik">Overblik</a>.</p><div id="months"></div><label class="find" id="fl">Søg i løn<input id="q_income" type="search" autocomplete="off"></label><div id="incomes"></div></div></section>
 <section class="band" data-v="udgifter"><div class="in"><div class="row bt"><h2 id="td"></h2><button data-add="expense">Tilføj udgift</button></div><p class="soft" id="tds"></p><label class="find" id="fu">Søg i udgifter<input id="q_expense" type="search" autocomplete="off"></label><div id="expenses"></div><div id="cats" style="margin:32px 0 0"></div></div></section>
 
-<section class="band res" data-v="betal"><div class="in cols"><div><h2 id="rt">Tilbage eller mangler</h2><div class="big" id="rbig">0 kr.</div><p id="rsub"></p>
+<section class="band res" data-v="betal"><div class="in cols"><div class="fit"><h2 id="rt">Tilbage eller mangler</h2><div class="big" id="rbig">0 kr.</div><p id="rsub"></p>
 <div style="margin-top:26px" class="row bt"><h3>Betalt til Skattestyrelsen</h3><button data-add="payment">Tilføj betaling</button></div><div id="payments"></div></div>
 <div><h3>Sådan er skatten regnet</h3><div id="calc" style="margin-top:8px"></div></div></div></section>
 
