@@ -38,7 +38,7 @@ const Platform = (() => {
 
   // Claude direkte fra enheden, med brugerens egen nøgle
   const own = {
-    limits: async () => ({ images: { maxCount: 20 } }),
+    limits: async () => ({ images: { maxCount: 8 } }),
     async json(prompt, { images = [], signal } = {}) {
       const content = [];
       for (const i of images) content.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: await b64(i) } });
